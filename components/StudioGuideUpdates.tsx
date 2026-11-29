@@ -41,6 +41,7 @@ const lessons: { title: string; summary: string; steps: string[] }[] = [
     title: "Verhaalcontrole onder Structuur",
     summary: "Controleer start, paths, keuzes, media en effectroutes. Open een melding om direct naar de node te gaan.",
     steps: [
+      "Via Structuur → Tekstoverzicht openen lees je alle gekoppelde nodes onder elkaar, met haken in de nodekleuren. Gebruik zoeken, de vervolglinks en Open node om te navigeren. Elke node staat er één keer; alternatieve routes en lussen blijven herkenbaar via de links. Kladblokken en effectregels kun je apart uitklappen. Het overzicht wijzigt je verhaal niet.",
       "Open Structuur en kies Verhaal controleren. De resultaten blijven tijdens het bewerken actueel. De controle zoekt onder meer naar een ontbrekende start-node, ongeldige bestemmingen, lege keuzelabels, onbereikbare nodes en ontbrekende afbeeldingen of video’s.",
       "Bij een illustratiespread wordt ook lege tekst gemeld. Bij effects worden het effecttype, de begin- en eindnode en mogelijke routes naar het eindpunt gecontroleerd. Via Ga naar node open je de bijbehorende instellingen.",
       "Een route zonder vervolg krijgt een aandachtspunt. Kies Dit is bewust een einde als dat klopt. Die markering voegt geen path toe en verandert de Reader niet. Kladblokken en effect-nodes tellen niet als leesbare eindes. In een vergrendelde editor kun je eindmarkeringen niet wijzigen.",

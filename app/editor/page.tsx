@@ -6,6 +6,7 @@ import EffectNodeSettings from "@/components/EffectNodeSettings";
 import ReaderEffects from "@/components/ReaderEffects";
 import { readVisualEffects, activeVisualEffects, isEffectBoundary, type EffectNodeData } from "@/lib/visualEffects";
 import ScratchpadEditor from "@/components/ScratchpadEditor";
+import ManuscriptModal from "@/components/ManuscriptModal";
 import StoryCheckModal from "@/components/StoryCheckModal";
 import BookPageReader from "@/components/BookPageReader";
 import StudioGuideUpdates from "@/components/StudioGuideUpdates";
@@ -2532,6 +2533,7 @@ export default function Home() {
   const [helpAutoShowDisabled, setHelpAutoShowDisabled] = useState(false);
   const [editorDarkMode, setEditorDarkMode] = useState(false);
   const [editorLocked, setEditorLocked] = useState(false);
+  const [manuscriptOpen, setManuscriptOpen] = useState(false);
   const [storyCheckOpen, setStoryCheckOpen] = useState(false);
   const [storyCheckRan, setStoryCheckRan] = useState(false);
   const [undoDepth, setUndoDepth] = useState(0);
@@ -5767,6 +5769,7 @@ ${formatSaveError(error)}`);
                   <TopMenuRow label="Voorwaarden / IF" value={conditionNodeCount} valueClassName="text-teal-200" />
                   <TopMenuRow label="Hoofdstukken" value={chapterNodeCount} valueClassName="text-rose-200" />
                   <TopMenuRow label="Kladblokken" value={scratchpadNodeCount} />
+                  <button type="button" onClick={e=>{const menu=e.currentTarget.closest("details");if(menu){menu.open=false;menu.querySelector("summary")?.focus();}setManuscriptOpen(true);}} className="mt-2 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-3 py-3 text-xs font-black text-blue-100">▤ Tekstoverzicht openen</button>
                   {!reviewMode && (
                     <div className="mt-2 border-t border-white/10 pt-2">
                       <button
@@ -6026,6 +6029,7 @@ ${formatSaveError(error)}`);
           )}
 
           <div className="min-h-0 flex-1">
+          {manuscriptOpen && <ManuscriptModal nodes={nodes} edges={edges} startId={startNodeId} colors={nodeColors} labels={nodeLabels} onClose={()=>setManuscriptOpen(false)} onOpenNode={id=>{setManuscriptOpen(false);setSelectedNodeId(id);void reviewFlowInstanceRef.current?.fitView({nodes:[{id}],duration:350,maxZoom:1});if(reviewMode)setReviewInspectorOpen(true);else setNodeSettingsOpen(true);}} />}
           {storyCheckOpen && <StoryCheckModal issues={storyIssues} nodes={nodes} locked={editorLocked || reviewMode} onClose={() => setStoryCheckOpen(false)} onEnd={(id, value) => {
             if (editorLocked || reviewMode) return;
             setNodes(current => current.map(node => node.id === id ? { ...node, data: { ...node.data, intentionalEnd: value } } : node));
