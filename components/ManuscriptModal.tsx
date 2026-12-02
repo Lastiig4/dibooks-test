@@ -1,4 +1,5 @@
 "use client";
+import {NodeTypeIcon} from "./EditorNodeVisuals";
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {buildManuscript,manuscriptReadingRoute,manuscriptPathTo,manuscriptText,type ManuscriptNode} from '@/lib/manuscript';
 
@@ -27,7 +28,7 @@ export default function ManuscriptModal({nodes,edges,startId,colors,labels,onClo
   const d=n.data,color=colors[d.type]||'#94a3b8',routes=model.routes.get(n.id)??[];
   return <article key={n.id} ref={el=>{if(el)blocks.current.set(n.id,el);else blocks.current.delete(n.id);}} tabIndex={-1} className={'relative my-8 scroll-mt-5 border-l-[4px] py-3 pl-5 pr-2 outline-none sm:pl-8 '+(active===n.id?'bg-blue-500/5':'')} style={{borderColor:color}}>
    <span aria-hidden className="absolute -left-1 top-0 h-[4px] w-6" style={{backgroundColor:color}}/><span aria-hidden className="absolute -left-1 bottom-0 h-[4px] w-6" style={{backgroundColor:color}}/>
-   <header className="mb-4 flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-bold uppercase tracking-widest text-neutral-400">{labels[d.type]||d.type}{n.id===startId?' · Start':''}</p><h3 className="mt-1 text-lg font-bold">{d.label}</h3></div><button type="button" onClick={()=>onOpenNode(n.id)} className="rounded-lg border border-white/15 px-3 py-2 text-xs text-blue-200">Open node</button></header>
+   <header className="mb-4 flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-bold uppercase tracking-widest text-neutral-400">{labels[d.type]||d.type}{n.id===startId?' · Start':''}</p><h3 className="mt-1 flex items-center gap-2 text-lg font-bold"><NodeTypeIcon type={d.type} size={18}/>{d.label}</h3></div><button type="button" onClick={()=>onOpenNode(n.id)} className="rounded-lg border border-white/15 px-3 py-2 text-xs text-blue-200">Open node</button></header>
    {d.sceneInfo&&<p className="mb-4 text-sm text-neutral-400">{d.sceneInfo}</p>}
    {d.type==='chapter'&&<h4 className="mb-4 text-xl font-bold">{[d.chapterNumber,d.chapterTitle,d.chapterSubtitle].filter(Boolean).join(' · ')}</h4>}
    {texts.get(n.id)&&<p className="whitespace-pre-wrap break-words text-base leading-8 text-neutral-100">{texts.get(n.id)}</p>}

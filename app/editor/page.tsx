@@ -11,6 +11,7 @@ import StoryCheckModal from "@/components/StoryCheckModal";
 import BookPageReader from "@/components/BookPageReader";
 import StudioGuideUpdates from "@/components/StudioGuideUpdates";
 import { checkStory } from "@/lib/storyCheck";
+import {NodeTypeIcon,NodeMarker,NODE_COLORS} from "@/components/EditorNodeVisuals";
 import EditorMiniMapNode from "@/components/EditorMiniMapNode";
 import NodeSettingsModal from "@/components/NodeSettingsModal";
 import { AppNavActions } from "@/components/AppNav";
@@ -318,20 +319,7 @@ function removeManualPageBreakMarkers(value: string) {
     .trim();
 }
 
-const nodeColors: Record<DiNodeType, string> = {
-  text: "#2563eb",
-  special: "#eab308",
-  chapter: "#e11d48",
-  cutscene: "#16a34a",
-  image: "#0ea5e9",
-  choice: "#f97316",
-  minigame: "#9333ea",
-  function: "#06b6d4",
-  condition: "#14b8a6",
-  illustration: "#f59e0b",
-  effect: "#ec4899",
-  scratchpad: "#f8fafc",
-};
+const nodeColors = NODE_COLORS;
 
 const nodeLabels: Record<DiNodeType, string> = {
   text: "Tekst",
@@ -763,7 +751,7 @@ function SidebarMenuItem({
       className="group flex w-full items-center gap-3 rounded-xl border border-white/8 bg-white/[0.035] p-3 text-left transition hover:border-white/15 hover:bg-white/[0.075]"
     >
       <span
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accentClass}`}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white`}
       >
         <span className="flex h-6 w-6 items-center justify-center">{icon}</span>
       </span>
@@ -866,75 +854,21 @@ function TopMenuRow({
   );
 }
 
-function BookIcon({ sparkle = false }: { sparkle?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-7 w-7 fill-none stroke-current stroke-[2.4]"
-      aria-hidden="true"
-    >
-      <path d="M5 4h10a4 4 0 0 1 4 4v12H8a3 3 0 0 0-3 3V4Z" />
-      <path d="M8 4v15" />
-      <path d="M10 8h5" />
-      <path d="M10 12h4" />
-      {sparkle && (
-        <path d="M16 3.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L13 5.7l2.1-.3.9-1.9Z" />
-      )}
-    </svg>
-  );
-}
+function BookIcon({sparkle=false}:{sparkle?:boolean}) { return <NodeTypeIcon type={sparkle?"special":"text"}/>; }
 
-function VideoIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-7 w-7 fill-none stroke-current stroke-[2.4]"
-      aria-hidden="true"
-    >
-      <rect x="3" y="6" width="13" height="12" rx="2" />
-      <path d="M16 10l5-3v10l-5-3v-4Z" />
-      <path d="M8 10l4 2-4 2v-4Z" />
-    </svg>
-  );
-}
+function VideoIcon() { return <NodeTypeIcon type="cutscene"/>; }
 
-function JoystickIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-7 w-7 fill-none stroke-current stroke-[2.4]"
-      aria-hidden="true"
-    >
-      <path d="M7 10h10a5 5 0 0 1 4.7 6.7l-.6 1.7a2.2 2.2 0 0 1-3.8.6L15.5 17h-7L6.7 19a2.2 2.2 0 0 1-3.8-.6l-.6-1.7A5 5 0 0 1 7 10Z" />
-      <path d="M8 13v4" />
-      <path d="M6 15h4" />
-      <circle cx="16.5" cy="14" r="0.7" />
-      <circle cx="18.5" cy="16" r="0.7" />
-    </svg>
-  );
-}
+function JoystickIcon() { return <NodeTypeIcon type="minigame"/>; }
 
-function FunctionIcon() {
-  return (
-    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-black/20 text-sm font-black tracking-tight">
-      Fx
-    </div>
-  );
-}
+function FunctionIcon() { return <NodeTypeIcon type="function"/>; }
 
-function ConditionIcon() {
-  return (
-    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-black/20 text-[12px] font-black tracking-tight">
-      IF
-    </div>
-  );
-}
+function ConditionIcon() { return <NodeTypeIcon type="condition"/>; }
 
 function FlagVariablesIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-7 w-7 fill-none stroke-current stroke-[2.4]"
+      className="h-7 w-7 fill-none stroke-current stroke-[1.9]"
       aria-hidden="true"
     >
       <path d="M6 21V4" />
@@ -944,24 +878,11 @@ function FlagVariablesIcon() {
   );
 }
 
-function ScratchpadIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-7 w-7 fill-none stroke-current stroke-[2.4]"
-      aria-hidden="true"
-    >
-      <path d="M6 4h9l3 3v13H6V4Z" />
-      <path d="M15 4v4h4" />
-      <path d="M9 11h6" />
-      <path d="M9 15h5" />
-    </svg>
-  );
-}
+function ScratchpadIcon() { return <NodeTypeIcon type="scratchpad"/>; }
 
 function SaveIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[2.4]" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.9]" aria-hidden="true">
       <path d="M5 4h12l2 2v14H5V4Z" />
       <path d="M8 4v6h8V4" />
       <path d="M8 20v-6h8v6" />
@@ -971,7 +892,7 @@ function SaveIcon() {
 
 function FolderIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[2.4]" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.9]" aria-hidden="true">
       <path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
       <path d="M3 7V5a2 2 0 0 1 2-2h4l2 2h5a2 2 0 0 1 2 2" />
     </svg>
@@ -988,7 +909,7 @@ function PlayIcon() {
 
 function ExportIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[2.4]" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.9]" aria-hidden="true">
       <path d="M6 3h9l3 3v15H6V3Z" />
       <path d="M14 3v4h4" />
       <path d="M9 13h6" />
@@ -1011,7 +932,7 @@ function MoonIcon({ darkMode }: { darkMode: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={darkMode ? "h-8 w-8 fill-current stroke-current stroke-[2.2]" : "h-8 w-8 fill-none stroke-current stroke-[2.4]"}
+      className={darkMode ? "h-8 w-8 fill-current stroke-current stroke-[2.2]" : "h-8 w-8 fill-none stroke-current stroke-[1.9]"}
       aria-hidden="true"
     >
       {darkMode ? (
@@ -1030,7 +951,7 @@ function LockEditorIcon({ locked }: { locked: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-8 w-8 fill-none stroke-current stroke-[2.4]"
+      className="h-8 w-8 fill-none stroke-current stroke-[1.9]"
       aria-hidden="true"
     >
       <rect x="5" y="10" width="14" height="11" rx="2.5" />
@@ -1048,7 +969,7 @@ function UndoEditorIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-8 w-8 fill-none stroke-current stroke-[2.4]"
+      className="h-8 w-8 fill-none stroke-current stroke-[1.9]"
       aria-hidden="true"
     >
       <path d="M9 6 4 11l5 5" />
@@ -1059,7 +980,7 @@ function UndoEditorIcon() {
 
 function ResetEditorIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-8 w-8 fill-none stroke-current stroke-[2.5]" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-8 w-8 fill-none stroke-current stroke-[1.9]" aria-hidden="true">
       <path d="M4 7v5h5" />
       <path d="M5.5 11A7 7 0 1 0 7 5.8L4 7" />
       <path d="M9 9l6 6M15 9l-6 6" />
@@ -1144,7 +1065,7 @@ function BulletNode({ data }: NodeProps<Node<DiNodeData>>) {
         {data.isStart && (
           <div style={{ color: "#d97706", fontSize: 26, lineHeight: 1 }}>★</div>
         )}
-        {data.label}
+        <span style={{display:"inline-flex",alignItems:"center",gap:6}}><NodeTypeIcon type={data.type} size={18} color={data.type==="scratchpad"?"#475569":nodeColors[data.type]}/>{data.label}</span>
       </div>
 
       {data.type !== "scratchpad" && data.type !== "effect" && (
@@ -1181,20 +1102,7 @@ function BulletNode({ data }: NodeProps<Node<DiNodeData>>) {
         </>
       )}
 
-      <div
-        style={{
-          color: nodeColors[data.type],
-          WebkitTextStroke: data.type === "scratchpad" ? "3px #111827" : undefined,
-          fontSize: 170,
-          fontWeight: 450,
-          lineHeight: 1,
-          userSelect: "none",
-          pointerEvents: "none",
-          zIndex: 1,
-        }}
-      >
-        ×
-      </div>
+      <NodeMarker color={nodeColors[data.type]} size={100} style={{userSelect:"none",pointerEvents:"none",zIndex:1}} />
     </div>
   );
 }
@@ -5363,7 +5271,7 @@ ${formatSaveError(error)}`);
                 );
               }}
               label="Tekst & schrijven"
-              className="bg-blue-600 text-white hover:bg-blue-500"
+              className="border border-blue-500/30 bg-blue-950/30 text-blue-300 hover:bg-blue-950/50"
               icon={<BookIcon />}
             >
               <SidebarMenuItem
@@ -5390,7 +5298,7 @@ ${formatSaveError(error)}`);
                 title="Hoofdstuk-marker"
                 description="Markeert een nieuw hoofdstuk zonder een reader-pagina te tonen."
                 accentClass="bg-rose-600 text-white"
-                icon={<span className="text-sm font-black">H</span>}
+                icon={<NodeTypeIcon type="chapter"/>}
                 onClick={() => {
                   setSidebarGroupOpen(null);
                   createNode("chapter");
@@ -5417,21 +5325,21 @@ ${formatSaveError(error)}`);
                 );
               }}
               label="Media & interactie"
-              className="bg-emerald-600 text-white hover:bg-emerald-500"
+              className="border border-emerald-500/30 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-950/50"
               icon={<VideoIcon />}
             >
               <SidebarMenuItem
                 title="Illustratiespread"
                 description="Tekst naast een langzaam bewegende illustratie."
                 accentClass="bg-amber-500 text-black"
-                icon={<span aria-hidden>▣</span>}
+                icon={<NodeTypeIcon type="illustration"/>}
                 onClick={() => {setSidebarGroupOpen(null);createNode("illustration");}}
               />
               <SidebarMenuItem
                 title="Special effect"
                 description="Mist, schermschudden of alarmlichten tussen twee nodes."
                 accentClass="bg-pink-600 text-white"
-                icon={<span aria-hidden>✦</span>}
+                icon={<NodeTypeIcon type="effect"/>}
                 onClick={() => { setSidebarGroupOpen(null); createNode("effect"); }}
               />
               <SidebarMenuItem
@@ -5448,7 +5356,7 @@ ${formatSaveError(error)}`);
                 title="Afbeelding"
                 description="Toon een wereldkaart, illustratie, brief of ander beeld op een eigen scherm."
                 accentClass="bg-sky-600 text-white"
-                icon={<span className="text-xl leading-none">🖼️</span>}
+                icon={<NodeTypeIcon type="image"/>}
                 onClick={() => {
                   setSidebarGroupOpen(null);
                   createNode("image");
@@ -5469,7 +5377,7 @@ ${formatSaveError(error)}`);
                 description="Laat de lezer uit meerdere routes kiezen."
                 accentClass="bg-orange-500 text-white"
                 icon={
-                  <span className="text-[10px] font-black tracking-tight">ABC</span>
+                  <NodeTypeIcon type="choice"/>
                 }
                 onClick={() => {
                   setSidebarGroupOpen(null);
@@ -5487,7 +5395,7 @@ ${formatSaveError(error)}`);
                 );
               }}
               label="Logica & tools"
-              className="bg-cyan-600 text-white hover:bg-cyan-500"
+              className="border border-cyan-500/30 bg-cyan-950/30 text-cyan-300 hover:bg-cyan-950/50"
               icon={<FunctionIcon />}
             >
               <SidebarMenuItem
@@ -6145,6 +6053,7 @@ ${formatSaveError(error)}`);
       {!reviewMode && nodeSettingsOpen && selectedNode && (
         <NodeSettingsModal
           title={selectedNode.data.label}
+          typeIcon={<NodeTypeIcon type={selectedNode.data.type} size={16}/>}
           nodeType={nodeLabels[selectedNode.data.type]}
           quickNote={selectedNode.data.type === "scratchpad"}
           onDelete={selectedNode.data.type === "scratchpad" ? deleteSelectedNode : undefined}
@@ -7280,6 +7189,7 @@ ${formatSaveError(error)}`);
             <div className="overflow-y-auto p-5 sm:p-7">
               {helpView === "overview" ? (
                 <div className="grid gap-5">
+                  <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"><h3 className="text-xl font-black">Legenda · nodetypen</h3><div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{Object.entries(nodeLabels).map(([type,label])=><div key={type} className="flex items-center gap-3 text-sm"><NodeTypeIcon type={type} size={22}/><span>{label}</span></div>)}</div><p className="mt-4 text-sm text-neutral-400">De gekleurde kern geeft het nodetype aan. Het kleine icoon vóór de titel herken je ook in de menu’s. De ster markeert de start-node.</p></section>
                   <StudioGuideUpdates />
                   <section className="rounded-2xl border border-blue-500/20 bg-blue-500/[0.055] p-5">
                     <div className="mb-4">
@@ -7293,7 +7203,7 @@ ${formatSaveError(error)}`);
 
                     <div className="grid gap-3 md:grid-cols-2">
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <BookIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7304,7 +7214,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-500 text-black">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <BookIcon sparkle />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7315,8 +7225,8 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-sm font-black text-white">
-                          H
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
+                          <NodeTypeIcon type="chapter"/>
                         </span>
                         <span className="text-sm text-neutral-300">
                           <strong className="text-white">Hoofdstuk-marker</strong>
@@ -7326,7 +7236,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-950">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <ScratchpadIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7350,7 +7260,7 @@ ${formatSaveError(error)}`);
 
                     <div className="grid gap-3 md:grid-cols-3">
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-600">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <VideoIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7361,7 +7271,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-600">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <JoystickIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7372,8 +7282,8 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-[11px] font-black">
-                          ABC
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
+                          <NodeTypeIcon type="choice"/>
                         </span>
                         <span className="text-sm text-neutral-300">
                           <strong className="text-white">Keuzemenu</strong>
@@ -7396,7 +7306,7 @@ ${formatSaveError(error)}`);
 
                     <div className="grid gap-3 md:grid-cols-3">
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <FlagVariablesIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7407,7 +7317,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500 text-slate-950">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <FunctionIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7418,7 +7328,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <ConditionIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7442,7 +7352,7 @@ ${formatSaveError(error)}`);
 
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-600">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <SaveIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7453,7 +7363,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-700">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <FolderIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7464,7 +7374,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <PlayIcon />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7475,7 +7385,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-950">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <MoonIcon darkMode={false} />
                         </span>
                         <span className="text-sm text-neutral-300">
@@ -7486,7 +7396,7 @@ ${formatSaveError(error)}`);
                       </div>
 
                       <div className="flex items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-950 text-red-100">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
                           <ResetEditorIcon />
                         </span>
                         <span className="text-sm text-neutral-300">

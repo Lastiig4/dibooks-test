@@ -6,7 +6,7 @@ const lessons: { title: string; summary: string; steps: string[] }[] = [
     summary: "Klik een node voor het instellingenvenster. Kladblokken openen direct als notitie. Gebruik Editor Lock, Undo en de gekleurde minimap.",
     steps: [
       "Klik op een geplaatste node om de instellingen te openen. Bovenaan staan de basisvelden; daaronder vind je de inhoud en routes die bij dat type horen. Sluiten behoudt je selectie. Een kladblok opent direct als tekstblok en heeft een verwijderknop.",
-      "Met Editor Lock voorkom je onbedoelde wijzigingen. Undo maakt ondersteunde bewerkingen ongedaan; bewaar voor grote wijzigingen ook een projectbackup. Gebruik de zoomknoppen en de minimap met gekleurde kruisjes om je verhaal terug te vinden.",
+      "Met Editor Lock voorkom je onbedoelde wijzigingen. Undo maakt ondersteunde bewerkingen ongedaan; bewaar voor grote wijzigingen ook een projectbackup. Gebruik de zoomknoppen en de minimap met gekleurde nodekernen om je verhaal terug te vinden.",
       "Scène-info is bedoeld voor bijvoorbeeld tijd, datum of locatie bij een tekstscène. Reader feedback bij een variabele-actie is een melding aan de lezer, zoals een ontvangen voorwerp. Dit is iets anders dan feedback die een testlezer naar jou stuurt.",
     ],
   },

@@ -4,10 +4,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 // Declared outside the editor so typing never remounts the form or loses focus.
 export default function NodeSettingsModal({
-  title, nodeType, locked, suspended, onClose, children, quickNote = false, onDelete, canDelete = true,
+  title, nodeType, typeIcon, locked, suspended, onClose, children, quickNote = false, onDelete, canDelete = true,
 }: {
   title: string;
   nodeType: string;
+  typeIcon?: ReactNode;
   locked: boolean;
   suspended: boolean;
   onClose: () => void;
@@ -69,7 +70,7 @@ export default function NodeSettingsModal({
             <p id="node-settings-description" className="mt-1 text-xs text-neutral-400">{quickNote ? "Privénotities · wijzigingen worden direct bewaard in je project." : "Wijzigingen worden direct verwerkt."}</p>
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            {!quickNote && <span className="rounded-full border border-indigo-300/20 bg-indigo-400/10 px-3 py-1 text-xs font-bold text-indigo-200">{nodeType}</span>}
+            {!quickNote && <span className="inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-indigo-400/10 px-3 py-1 text-xs font-bold text-indigo-200">{typeIcon}{nodeType}</span>}
             {onDelete && <button type="button" disabled={locked || !canDelete} onClick={onDelete} className="rounded-lg border border-red-400/20 px-3 py-2 text-sm font-bold text-red-300 hover:bg-red-500/10 disabled:opacity-40">Verwijderen</button>}
             <button ref={closeRef} type="button" onClick={onClose} className="shrink-0 rounded-lg bg-white/10 px-4 py-2 text-sm font-bold hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white">Sluiten</button>
           </div>
