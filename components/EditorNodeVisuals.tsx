@@ -26,10 +26,10 @@ export function NodeMarker({color,size=100,style}:{color:string;size?:number;sty
 }
 export function NodeMarkerShape({color}:{color:string}) {
  return <>
-  <path d="m15 15 15 15m40 40 15 15M85 15 70 30M30 70 15 85" stroke="#172033" strokeWidth="10"/>
-  <path d="m15 15 15 15m40 40 15 15M85 15 70 30M30 70 15 85" stroke="#cbd5e1" strokeWidth="7"/>
-  <circle cx="50" cy="50" r="33" fill="#101521" stroke="#172033" strokeWidth="3"/>
-  <circle cx="50" cy="50" r="29" fill="none" stroke="#cbd5e1" strokeWidth="7"/>
+  <path d="m15 15 15 15m40 40 15 15M85 15 70 30M30 70 15 85" stroke="#172033" strokeWidth="6.5"/>
+  <path d="m15 15 15 15m40 40 15 15M85 15 70 30M30 70 15 85" stroke="#cbd5e1" strokeWidth="4.5"/>
+  <circle cx="50" cy="50" r="29.5" fill="#101521" stroke="#172033" strokeWidth="1.5"/>
+  <circle cx="50" cy="50" r="26.5" fill="none" stroke="#cbd5e1" strokeWidth="4.5"/>
   <circle cx="50" cy="50" r="22" fill={color}/>
  </>;
 }
